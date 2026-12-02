@@ -3,7 +3,7 @@
 Bot mini con el mismo esquema de un bot de WhatsApp (Baileys): conexión, vinculación por código, comandos en `/commands`.
 
 ## Descargar
-En GitHub toca **Code → Download ZIP**, o en Termux: `git clone https://github.com/LyonOFC/chaty-bot-template.git`. Ya trae `chaty-bails` dentro de `libs/`, no necesita nada más.
+En GitHub toca **Code → Download ZIP**, o en Termux: `git clone https://github.com/LyonOFC/chaty-bot-template.git`. La librería `chaty-bails` se instala sola con `npm install` (viene de `github.com/LyonOFC/chaty-bails`).
 
 ## Probar
 1. Edita `config.js` (nombre, prefijo, tu número de Chaty en `owner` y `phoneNumber`).
