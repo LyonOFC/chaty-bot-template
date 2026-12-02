@@ -1,21 +1,21 @@
-# Bot plantilla para Chaty
+# Bot plantilla (estilo WhatsApp) para Chaty
 
-Bot mini con el mismo esquema de un bot de WhatsApp (Baileys): conexión, vinculación por código, comandos en `/commands`.
+Es un bot normal de Baileys, como cualquiera que ya hayas visto para WhatsApp: conexión con código de vinculación, manejador de comandos y comandos en `/commands`. Para que funcione en **Chaty** solo cambia la dependencia (el código del bot no se toca).
 
-## Descargar
-En GitHub toca **Code → Download ZIP**, o en Termux: `git clone https://github.com/LyonOFC/chaty-bot-template.git`. La librería `chaty-bails` se instala sola con `npm install` (viene de `github.com/LyonOFC/chaty-bails`).
-
-## Probar
+## Usarlo
 1. Edita `config.js` (nombre, prefijo, tu número de Chaty en `owner` y `phoneNumber`).
-2. `npm install` y `npm start`.
-3. Aparece **CHAT-BOTS** y te llega un aviso del chat oficial de Chaty: escribe ese código ahí mismo. Cuando conecte, escribe `.menu`. (Para desvincular: escribe `desvincular` en ese chat.)
+2. Conviértelo a Chaty (una sola vez):
+   ```
+   npm run chaty
+   ```
+   Eso cambia `@whiskeysockets/baileys` por `chaty-bails` en el `package.json` e instala todo.
+3. `npm start`. Aparece **CHAT-BOTS** y te llega un aviso del chat oficial de Chaty: en Chaty abre **Dispositivos vinculados** (o escribe el código en ese chat) y listo.
+4. Escribe `.menu` en Chaty.
+
+Funciona en cualquier servidor que tenga Node 18+: tu PC, Termux, Railway, Render, un VPS… Para volver al bot original de WhatsApp: `node swap.js --undo` y `npm install`.
 
 ## Crear un comando
 Copia `commands/eco.js`, cambia `name`, `desc` y `run`. Se carga solo. `owner: true` lo limita al dueño.
 
-## Subirlo
-- A GitHub: sube todo menos `session/` y `node_modules/` (ya están en `.gitignore`), y luego impórtalo en el hosting.
-- La carpeta `libs/chaty-bails` es una copia de la librería; si un día la subes a npm, cambia en `package.json` la dependencia por `"@whiskeysockets/baileys": "npm:chaty-bails@^1.0.0"` y borra `libs/`.
-
-## Servidor
-El bot necesita la API: `CHATY_BAILS_SERVER=https://TU-PROYECTO.vercel.app npm start` (ver `api-server/README.md`).
+## Qué admite Chaty
+Texto, fotos y stickers, citar, editar, borrar y leer grupos. Video, audio, documentos y reacciones todavía no existen en Chaty: `chaty-bails` los convierte en un texto o los ignora, sin romper tu bot.
